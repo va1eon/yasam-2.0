@@ -2,7 +2,7 @@ import { useHomeworkUIStore } from '@/shared/store'
 import { CheckCircle2, Circle } from 'lucide-react'
 
 export const HomeworkFilters = () => {
-  const {showCompleted, toggleShowCompleted} = useHomeworkUIStore()
+  const { showCompleted, toggleShowCompleted } = useHomeworkUIStore()
 
   return (
     <div className="mb-6 flex items-center gap-3 p-3 bg-white border border-gray-300 rounded-lg shadow-sm">

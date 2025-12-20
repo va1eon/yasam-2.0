@@ -10,3 +10,12 @@
 body {
   font-family: 'Montserrat', sans-serif;
 }
+
+textarea::-webkit-scrollbar {
+  display: none;
+}
+
+textarea {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
