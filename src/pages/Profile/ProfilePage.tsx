@@ -36,31 +36,13 @@ export const ProfilePage = () => {
 
   console.log('ProfilePage render:', { isLoading, hasUser: !!user, userName: user?.full_name })
 
-  // Показываем loader только если действительно загружается и пользователя нет
-  if (isLoading && !user) {
-    console.log('ProfilePage: showing loader')
+  // Упрощенная логика: показываем loader только если пользователя нет
+  if (!user) {
+    console.log('ProfilePage: no user, showing loader. isLoading:', isLoading)
     return (
       <div className="flex items-center justify-center min-h-screen">
         <LoadingSpinner />
         <p className="ml-4 text-gray-500">Загрузка профиля...</p>
-      </div>
-    )
-  }
-
-  if (!isLoading && !user) {
-    console.log('ProfilePage: no user after loading')
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <p className="text-gray-500">Пользователь не найден</p>
-      </div>
-    )
-  }
-
-  if (!user) {
-    console.log('ProfilePage: user is null, waiting...')
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <LoadingSpinner />
       </div>
     )
   }

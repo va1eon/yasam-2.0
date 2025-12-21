@@ -10,7 +10,10 @@ type ProtectedRouteProps = {
 export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const { user, isLoading } = useAuth()
 
+  console.log('ProtectedRoute render:', { isLoading, hasUser: !!user, userName: user?.full_name })
+
   if (isLoading) {
+    console.log('ProtectedRoute: showing loading spinner')
     return (
       <div className="min-h-screen flex items-center justify-center">
         <LoadingSpinner />
@@ -19,8 +22,15 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />
+    console.log('ProtectedRoute: no user, redirecting to /login')
+  } else {
+    console.log('ProtectedRoute: user authenticated, rendering children')
   }
 
-  return <>{children}</>
+  return (
+    <>
+      {user ? children : <Navigate to={'/login'} />}
+    </>
+  )
+
 }

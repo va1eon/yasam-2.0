@@ -40,7 +40,8 @@ export const LoginPage = () => {
         }
         await signUp(email, password, fullName)
         resetForm()
-        alert('Регистрация успешна! Проверьте почту для подтверждения.') // TODO: Пока выключено в Supabase
+        // Перенаправляем на главную страницу после успешной регистрации
+        navigate('/')
       } else {
         await signIn(email, password)
         resetForm()
